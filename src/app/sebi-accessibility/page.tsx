@@ -23,6 +23,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { SebiContactForm } from "@/components/sebi-contact-form";
+import { FloatingContactButton } from "@/components/floating-contact-button";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Card, CardContent } from "@/components/ui/card";
@@ -187,6 +188,7 @@ export default function SebiAccessibilityPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <SebiDeadlinePopup />
+      <FloatingContactButton />
       <SiteHeader />
 
       <main id="main" tabIndex={-1} className="container flex-1 pb-16 pt-10">
