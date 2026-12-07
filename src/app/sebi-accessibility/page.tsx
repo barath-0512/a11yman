@@ -21,6 +21,10 @@ import {
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Card, CardContent } from "@/components/ui/card";
+import { SebiDeadlinePopup } from "@/components/sebi-deadline-popup";
+
+const CIRCULAR_URL =
+  "https://www.sebi.gov.in/legal/circulars/oct-2026/extension-of-timeline-with-respect-to-compliance-of-digital-accessibility-circulars_105523.html";
 
 export const metadata = pageMetadata({
   title: "SEBI Accessibility Compliance Audit - WCAG for Regulated Entities",
@@ -173,6 +177,7 @@ export default function SebiAccessibilityPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <SebiDeadlinePopup />
       <SiteHeader />
 
       <main id="main" tabIndex={-1} className="container flex-1 pb-16 pt-10">
@@ -213,6 +218,47 @@ export default function SebiAccessibilityPage() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
+          </section>
+
+          {/* Deadline */}
+          <section
+            id="deadline"
+            aria-labelledby="deadline-heading"
+            className="scroll-mt-24 space-y-4 rounded-3xl border border-border bg-gradient-to-br from-success/[0.1] via-success/[0.04] to-transparent p-6 shadow-soft sm:p-8"
+          >
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-accent-text">
+              <span
+                className="h-2 w-2 rounded-full bg-success"
+                aria-hidden="true"
+              />
+              Deadline update
+            </span>
+            <h2
+              id="deadline-heading"
+              className="text-2xl font-semibold tracking-tight sm:text-3xl"
+            >
+              Compliance timeline extended to 31 January 2027
+            </h2>
+            <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">
+              SEBI has extended the timeline for complying with its digital
+              accessibility circulars, giving regulated entities more room to
+              appoint an IAAP-certified auditor, complete the audit, and
+              remediate findings. The current completion date is{" "}
+              <span className="font-medium text-foreground">
+                31 January 2027
+              </span>
+              . The earlier obligations still stand, so this is a completion
+              window, not a pause, and starting now is the safe path. Read the{" "}
+              <a
+                href={CIRCULAR_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded text-accent-text underline decoration-dotted underline-offset-2 hover:decoration-solid"
+              >
+                official SEBI circular (30 October 2026)
+              </a>
+              .
+            </p>
           </section>
 
           {/* Who must comply */}
