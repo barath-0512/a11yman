@@ -17,7 +17,11 @@ import {
   Mail,
   BadgeCheck,
   Users,
+  Globe,
+  Linkedin,
+  AlarmClock,
 } from "lucide-react";
+import { SebiContactForm } from "@/components/sebi-contact-form";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { Card, CardContent } from "@/components/ui/card";
@@ -485,32 +489,116 @@ export default function SebiAccessibilityPage() {
             </dl>
           </section>
 
-          {/* Contact CTA */}
+          {/* Get in touch */}
           <section
+            id="contact"
             aria-labelledby="sebi-contact"
-            className="overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-accent/[0.12] via-accent/[0.05] to-transparent p-8 shadow-soft sm:p-10"
+            className="scroll-mt-24 space-y-8"
           >
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-              <div className="max-w-xl space-y-2">
-                <h2
-                  id="sebi-contact"
-                  className="text-2xl font-semibold tracking-tight sm:text-3xl"
-                >
-                  Get your platform audit-ready
-                </h2>
-                <p className="text-base leading-relaxed text-muted-foreground">
-                  Tell me about your platform and timeline, and I&apos;ll scope
-                  an audit that gets you to demonstrable conformance.
-                </p>
-              </div>
-              <LeadLink
-                href="mailto:hello@a11yman.com?subject=SEBI%20accessibility%20audit"
-                event="sebi_email"
-                className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-5 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
+            <div className="space-y-2">
+              <span className="text-xs font-semibold uppercase tracking-wide text-accent-text">
+                Get in touch
+              </span>
+              <h2
+                id="sebi-contact"
+                className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl"
               >
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                hello@a11yman.com
-              </LeadLink>
+                Request your SEBI accessibility audit
+              </h2>
+            </div>
+
+            <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+              {/* Left: talk to us */}
+              <div className="space-y-6">
+                <div className="space-y-3">
+                  <h3 className="text-xl font-semibold tracking-tight">
+                    Talk to an accessibility expert
+                  </h3>
+                  <p className="text-base leading-relaxed text-muted-foreground">
+                    Whether you need to meet an immediate SEBI deadline or want
+                    to proactively improve your digital inclusivity, an
+                    IAAP-certified specialist is ready to help. Reach out for a
+                    free initial consultation and audit scoping.
+                  </p>
+                </div>
+
+                <ul className="space-y-4">
+                  <li className="flex items-start gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary">
+                      <Mail className="h-4 w-4 text-accent" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                        Email
+                      </p>
+                      <a
+                        href="mailto:hello@a11yman.com"
+                        className="text-sm font-medium text-accent-text underline decoration-dotted underline-offset-2 hover:decoration-solid"
+                      >
+                        hello@a11yman.com
+                      </a>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary">
+                      <Globe className="h-4 w-4 text-accent" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                        Website
+                      </p>
+                      <a
+                        href="https://www.a11yman.com"
+                        className="text-sm font-medium text-accent-text underline decoration-dotted underline-offset-2 hover:decoration-solid"
+                      >
+                        www.a11yman.com
+                      </a>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-secondary">
+                      <Linkedin
+                        className="h-4 w-4 text-accent"
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                        LinkedIn
+                      </p>
+                      <a
+                        href="https://www.linkedin.com/in/barath-kumar-balasubramaniam/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-sm font-medium text-accent-text underline decoration-dotted underline-offset-2 hover:decoration-solid"
+                      >
+                        Barath Kumar Balasubramaniam
+                      </a>
+                    </div>
+                  </li>
+                </ul>
+
+                <div className="flex items-start gap-3 rounded-2xl border border-border bg-secondary/40 p-4">
+                  <AlarmClock
+                    className="mt-0.5 h-5 w-5 shrink-0 text-accent"
+                    aria-hidden="true"
+                  />
+                  <div className="space-y-1">
+                    <p className="text-sm font-semibold text-foreground">
+                      SEBI deadline approaching?
+                    </p>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      If you have an upcoming compliance deadline under SEBI&apos;s
+                      accessibility circulars, mention it in your message for an
+                      expedited audit pathway, we can scope and begin within
+                      days.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right: the form */}
+              <SebiContactForm />
             </div>
           </section>
         </div>
