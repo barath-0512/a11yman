@@ -21,7 +21,11 @@ import {
   Linkedin,
   AlarmClock,
   ChevronDown,
+  ChevronRight,
+  Search,
+  Wrench,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { SebiContactForm } from "@/components/sebi-contact-form";
 import { FloatingContactButton } from "@/components/floating-contact-button";
 import { SiteHeader } from "@/components/site-header";
@@ -119,30 +123,40 @@ const FAQ = [
   },
 ];
 
-const PROCESS = [
+const PROCESS: {
+  step: string;
+  title: string;
+  body: string;
+  icon: LucideIcon;
+}[] = [
   {
     step: "1",
     title: "Scope",
+    icon: Search,
     body: "A short call to map your investor-facing surfaces, priority journeys, platforms, and the standard and timeline that apply to your entity.",
   },
   {
     step: "2",
     title: "Audit",
+    icon: ScanText,
     body: "Automated + manual testing with assistive tech and keyboard-only operation, across representative pages and flows on web and mobile.",
   },
   {
     step: "3",
     title: "Report",
+    icon: FileText,
     body: "A clear, prioritised report: each issue mapped to its WCAG success criterion, with severity, impact, and exact remediation guidance.",
   },
   {
     step: "4",
     title: "Remediate",
+    icon: Wrench,
     body: "Support your engineers through the fixes, with code-level answers and pairing where it helps, so issues are resolved, not just logged.",
   },
   {
     step: "5",
     title: "Verify",
+    icon: ShieldCheck,
     body: "A re-test of the remediated items confirms conformance, giving you defensible evidence for your records and regulators.",
   },
 ];
@@ -389,21 +403,63 @@ export default function SebiAccessibilityPage() {
             >
               The engagement, step by step
             </h2>
-            <ol className="space-y-4">
-              {PROCESS.map((p) => (
-                <li
-                  key={p.step}
-                  className="flex gap-4 rounded-2xl border border-border bg-card p-5"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/15 text-sm font-semibold text-accent-text"
+            {/* Horizontal workflow (desktop) */}
+            <div className="relative hidden lg:block">
+              {/* connecting track + direction arrows (decorative) */}
+              <span
+                aria-hidden="true"
+                className="absolute left-[10%] right-[10%] top-8 h-0.5 bg-border"
+              />
+              {["20%", "40%", "60%", "80%"].map((left) => (
+                <ChevronRight
+                  key={left}
+                  aria-hidden="true"
+                  style={{ left }}
+                  className="absolute top-8 h-4 w-4 -translate-x-1/2 -translate-y-1/2 text-accent/60"
+                />
+              ))}
+              <ol className="grid grid-cols-5">
+                {PROCESS.map((p) => (
+                  <li
+                    key={p.step}
+                    className="flex flex-col items-center px-3 text-center"
                   >
-                    {p.step}
+                    <span className="relative z-10 flex h-16 w-16 items-center justify-center rounded-full border border-accent/30 bg-card text-accent shadow-soft">
+                      <p.icon className="h-6 w-6" aria-hidden="true" />
+                    </span>
+                    <span className="mt-3 text-xs font-semibold uppercase tracking-wide text-accent-text">
+                      Step {p.step}
+                    </span>
+                    <h3 className="mt-1 font-medium text-foreground">
+                      {p.title}
+                    </h3>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                      {p.body}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            {/* Vertical timeline (mobile / tablet) */}
+            <ol className="lg:hidden">
+              {PROCESS.map((p, i) => (
+                <li key={p.step} className="relative flex gap-4 pb-6 last:pb-0">
+                  {i < PROCESS.length - 1 && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-0 left-6 top-14 w-0.5 bg-border"
+                    />
+                  )}
+                  <span className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-accent/30 bg-card text-accent">
+                    <p.icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <div className="space-y-1">
+                  <div className="pt-1.5">
+                    <span className="text-xs font-semibold uppercase tracking-wide text-accent-text">
+                      Step {p.step}
+                    </span>
                     <h3 className="font-medium text-foreground">{p.title}</h3>
-                    <p className="text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                       {p.body}
                     </p>
                   </div>
