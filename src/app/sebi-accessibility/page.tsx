@@ -20,6 +20,7 @@ import {
   Globe,
   Linkedin,
   AlarmClock,
+  ChevronDown,
 } from "lucide-react";
 import { SebiContactForm } from "@/components/sebi-contact-form";
 import { SiteHeader } from "@/components/site-header";
@@ -47,32 +48,32 @@ const ENTITIES = [
 ];
 
 const REQUIREMENTS = [
-  "Conform your websites and mobile apps to the Web Content Accessibility Guidelines (WCAG) — the internationally recognised standard, commonly WCAG 2.1 Level AA.",
+  "Conform your websites and mobile apps to the Web Content Accessibility Guidelines (WCAG), the internationally recognised standard, commonly WCAG 2.1 Level AA.",
   "Cover the full investor journey: onboarding and KYC, trading and transactions, statements and disclosures, and grievance redressal.",
   "Have accessibility independently audited by an IAAP-certified accessibility professional.",
-  "Keep it accessible over time — re-audit after significant releases, not just once.",
+  "Keep it accessible over time by re-auditing after significant releases, not just once.",
 ];
 
 const SERVICES = [
   {
     icon: ScanText,
     title: "Full WCAG conformance audit",
-    body: "Automated scanning plus rigorous manual testing with real assistive technology — JAWS, NVDA, VoiceOver, and TalkBack — and keyboard-only operation across your investor journey.",
+    body: "Automated scanning plus rigorous manual testing with real assistive technology (JAWS, NVDA, VoiceOver, and TalkBack) and keyboard-only operation across your investor journey.",
   },
   {
     icon: ClipboardCheck,
     title: "Findings mapped to WCAG",
-    body: "Every issue tied to the specific success criterion it fails, with severity, affected journeys, and the user impact spelled out — the evidence an audit needs.",
+    body: "Every issue tied to the specific success criterion it fails, with severity, affected journeys, and the user impact spelled out, the evidence an audit needs.",
   },
   {
     icon: Code2,
     title: "Developer-ready remediation",
-    body: "Not just a list of problems. Code-level guidance your engineers can act on — correct ARIA, keyboard models, focus management, and semantic fixes.",
+    body: "Not just a list of problems. Code-level guidance your engineers can act on: correct ARIA, keyboard models, focus management, and semantic fixes.",
   },
   {
     icon: Smartphone,
     title: "Web, mobile & documents",
-    body: "Trading websites, iOS and Android apps, and investor PDFs (statements, KYC forms, disclosures) — the formats a regulated platform actually ships.",
+    body: "Trading websites, iOS and Android apps, and investor PDFs (statements, KYC forms, disclosures), the formats a regulated platform actually ships.",
   },
   {
     icon: BadgeCheck,
@@ -88,12 +89,16 @@ const SERVICES = [
 
 const FAQ = [
   {
+    q: "What is SEBI accessibility / digital accessibility compliance?",
+    a: "SEBI accessibility compliance means making a regulated entity's investor-facing digital platforms, its websites and mobile apps, usable by people with disabilities, including investors who rely on screen readers, keyboard-only navigation, or screen magnification. In practice it means conforming to the Web Content Accessibility Guidelines (WCAG) and having that conformance independently audited, so the full investor journey works for everyone.",
+  },
+  {
     q: "Which SEBI-regulated entities must make their platforms accessible?",
     a: "The requirement applies to investor-facing digital platforms operated by SEBI-regulated intermediaries, including stock brokers and their trading apps, mutual funds and AMCs, registrars and transfer agents (RTAs), stock exchanges, and depositories. Refer to the applicable SEBI circular for the authoritative list and scope.",
   },
   {
-    q: "What accessibility standard does SEBI expect?",
-    a: "Digital accessibility is measured against the Web Content Accessibility Guidelines (WCAG), the internationally recognised standard, commonly WCAG 2.1 Level AA. The applicable circular names the exact version and conformance level that applies to your entity.",
+    q: "How to comply with the SEBI accessibility mandate in India?",
+    a: "Compliance is a short, repeatable cycle: appoint an IAAP-certified accessibility professional, audit your investor-facing websites and apps against WCAG (commonly 2.1 Level AA), remediate the issues the audit finds with developer-level fixes, and verify conformance with a re-test. Build accessibility into your release process so it holds over time, and refer to the applicable SEBI circular for the exact standard version and timeline that apply to your entity.",
   },
   {
     q: "Who is qualified to audit accessibility for SEBI compliance?",
@@ -444,7 +449,7 @@ export default function SebiAccessibilityPage() {
               >
                 testing guides
               </Link>{" "}
-              you see here are the same rigour we bring to your audit — ARIA,
+              you see here are the same rigour we bring to your audit: ARIA,
               keyboard models, screen-reader behaviour, and WCAG mapping, applied
               to your real platform.
             </p>
@@ -474,19 +479,25 @@ export default function SebiAccessibilityPage() {
             >
               Frequently asked questions
             </h2>
-            <dl className="space-y-4">
+            <div className="space-y-3">
               {FAQ.map((f) => (
-                <div
+                <details
                   key={f.q}
-                  className="rounded-2xl border border-border bg-card p-5"
+                  className="group rounded-2xl border border-border bg-card"
                 >
-                  <dt className="font-medium text-foreground">{f.q}</dt>
-                  <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 rounded-2xl p-5 font-medium text-foreground [&::-webkit-details-marker]:hidden">
+                    <span>{f.q}</span>
+                    <ChevronDown
+                      className="h-5 w-5 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180"
+                      aria-hidden="true"
+                    />
+                  </summary>
+                  <p className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">
                     {f.a}
-                  </dd>
-                </div>
+                  </p>
+                </details>
               ))}
-            </dl>
+            </div>
           </section>
 
           {/* Get in touch */}
