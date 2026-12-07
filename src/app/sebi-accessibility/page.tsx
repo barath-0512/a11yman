@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
+import { SITE_URL } from "@/lib/site";
+import { LeadLink } from "@/components/lead-link";
 import {
   Landmark,
   Scale,
@@ -76,6 +78,33 @@ const SERVICES = [
   },
 ];
 
+const FAQ = [
+  {
+    q: "Which SEBI-regulated entities must make their platforms accessible?",
+    a: "The requirement applies to investor-facing digital platforms operated by SEBI-regulated intermediaries, including stock brokers and their trading apps, mutual funds and AMCs, registrars and transfer agents (RTAs), stock exchanges, and depositories. Refer to the applicable SEBI circular for the authoritative list and scope.",
+  },
+  {
+    q: "What accessibility standard does SEBI expect?",
+    a: "Digital accessibility is measured against the Web Content Accessibility Guidelines (WCAG), the internationally recognised standard, commonly WCAG 2.1 Level AA. The applicable circular names the exact version and conformance level that applies to your entity.",
+  },
+  {
+    q: "Who is qualified to audit accessibility for SEBI compliance?",
+    a: "An independent accessibility professional holding IAAP certification. a11yman's audits are performed by an IAAP Web Accessibility Specialist (WAS), also certified on the JAWS and NVDA screen readers, with 8+ years of audit and remediation experience.",
+  },
+  {
+    q: "Does the requirement cover mobile apps, not just websites?",
+    a: "Yes. Investor-facing mobile apps on iOS and Android are in scope alongside websites, and investor documents such as account statements, KYC forms, and disclosures should be accessible too.",
+  },
+  {
+    q: "What does an accessibility audit involve?",
+    a: "Automated scanning plus manual testing with assistive technology (screen readers) and keyboard-only operation across representative pages and investor journeys, followed by a report that maps every issue to the WCAG success criterion it fails, with severity and remediation guidance.",
+  },
+  {
+    q: "How long does a SEBI accessibility audit take?",
+    a: "It depends on the size and complexity of your platform and the number of journeys in scope. A short scoping call establishes the surfaces to be tested and a realistic timeline before any work begins.",
+  },
+];
+
 const PROCESS = [
   {
     step: "1",
@@ -105,8 +134,45 @@ const PROCESS = [
 ];
 
 export default function SebiAccessibilityPage() {
+  // Structured data: a Service (for the audit offering) + an FAQPage, so Google
+  // can surface this page for SEBI-accessibility queries and show FAQ rich
+  // results. The FAQ answers here match the visible section below (required).
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${SITE_URL}/sebi-accessibility#service`,
+        serviceType: "Web accessibility audit",
+        name: "SEBI Accessibility Compliance Audit",
+        url: `${SITE_URL}/sebi-accessibility`,
+        description:
+          "WCAG accessibility audits, remediation guidance, and conformance verification for SEBI-regulated entities (stock brokers, mutual funds/AMCs, RTAs, stock exchanges, and depositories), performed by an IAAP Web Accessibility Specialist.",
+        areaServed: { "@type": "Country", name: "India" },
+        provider: { "@type": "Organization", name: "a11yman", url: `${SITE_URL}/` },
+        audience: {
+          "@type": "Audience",
+          audienceType: "SEBI-regulated entities",
+        },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE_URL}/sebi-accessibility#faq`,
+        mainEntity: FAQ.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="flex min-h-dvh flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <SiteHeader />
 
       <main id="main" tabIndex={-1} className="container flex-1 pb-16 pt-10">
@@ -131,13 +197,14 @@ export default function SebiAccessibilityPage() {
               a platform that genuinely works for everyone.
             </p>
             <div className="flex flex-wrap gap-3 pt-1">
-              <a
+              <LeadLink
                 href="mailto:hello@a11yman.com?subject=SEBI%20accessibility%20audit"
+                event="sebi_scoping_call"
                 className="inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 Book a scoping call
-              </a>
+              </LeadLink>
               <a
                 href="#how-we-help"
                 className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-card px-5 text-sm font-medium transition-colors hover:border-accent"
@@ -349,6 +416,29 @@ export default function SebiAccessibilityPage() {
             </ul>
           </section>
 
+          {/* FAQ */}
+          <section aria-labelledby="faq" className="space-y-6">
+            <h2
+              id="faq"
+              className="text-2xl font-semibold tracking-tight sm:text-3xl"
+            >
+              Frequently asked questions
+            </h2>
+            <dl className="space-y-4">
+              {FAQ.map((f) => (
+                <div
+                  key={f.q}
+                  className="rounded-2xl border border-border bg-card p-5"
+                >
+                  <dt className="font-medium text-foreground">{f.q}</dt>
+                  <dd className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {f.a}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+
           {/* Contact CTA */}
           <section
             aria-labelledby="sebi-contact"
@@ -367,13 +457,14 @@ export default function SebiAccessibilityPage() {
                   an audit that gets you to demonstrable conformance.
                 </p>
               </div>
-              <a
+              <LeadLink
                 href="mailto:hello@a11yman.com?subject=SEBI%20accessibility%20audit"
+                event="sebi_email"
                 className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-5 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
               >
                 <Mail className="h-4 w-4" aria-hidden="true" />
                 hello@a11yman.com
-              </a>
+              </LeadLink>
             </div>
           </section>
         </div>
