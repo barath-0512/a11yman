@@ -6,19 +6,15 @@ import { ArrowRight, CircleCheck } from "lucide-react";
 /**
  * Accessible "Request a SEBI accessibility audit" lead form.
  *
- * Submits to FormSubmit.co (no backend / no API key): the first submission
- * triggers a one-time activation email to the recipient; after that, every
- * submission is delivered. Override the endpoint with NEXT_PUBLIC_CONTACT_ENDPOINT
- * (e.g. a Web3Forms / Formspree URL) if you move providers.
+ * Submits to the same-origin /api/contact route, which forwards the message to
+ * the email provider server-side. Posting same-origin avoids the CORS
+ * "Failed to fetch" error you hit calling a third-party form service from the
+ * browser.
  *
  * Accessibility: real <label> per field, aria-required, inline errors tied via
  * aria-describedby + aria-invalid, a focus-managed error summary (role="alert"),
  * and a polite live region for the submit status.
  */
-const ENDPOINT =
-  process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ||
-  "https://formsubmit.co/ajax/hello@a11yman.com";
-
 const ENTITY_TYPES = [
   "Stock broker / trading app",
   "Mutual fund / AMC",
@@ -86,28 +82,22 @@ export function SebiContactForm() {
 
     setStatus("submitting");
     try {
-      const res = await fetch(ENDPOINT, {
+      const res = await fetch("/api/contact", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          _subject: "New SEBI accessibility audit enquiry",
-          _template: "table",
-          _captcha: "false",
-          _replyto: values.email,
           name: `${values.firstName} ${values.lastName}`,
           email: values.email,
-          phone: values.phone || "Not provided",
+          phone: values.phone,
           organisation: values.organisation,
           entity_type: values.entityType,
           service: values.service,
-          requirements: values.requirements || "Not provided",
+          requirements: values.requirements,
+          _honey: values._honey,
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.ok && (data.success === true || data.success === "true")) {
+      if (res.ok && data.success === true) {
         setStatus("success");
         const w = window as unknown as { gtag?: (...a: unknown[]) => void };
         w.gtag?.("event", "generate_lead", {
