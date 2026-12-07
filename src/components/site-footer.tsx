@@ -25,6 +25,10 @@ const COLUMNS: { heading: string; links: { label: string; href: string }[] }[] =
     links: [{ label: "Colour Contrast Checker", href: "/contrast-checker" }],
   },
   {
+    heading: "Services",
+    links: [{ label: "SEBI Compliance Audit", href: "/sebi-accessibility" }],
+  },
+  {
     heading: "About",
     links: [{ label: "About a11yman", href: "/about" }],
   },
@@ -81,7 +85,7 @@ export function SiteFooter() {
           </div>
 
           {/* Link columns */}
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
             {COLUMNS.map((col) => (
               <div key={col.heading} className="space-y-3">
                 <h2 className="text-xs font-semibold uppercase tracking-wide text-foreground">
