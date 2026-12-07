@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/how-to-test",
     "/how-to-test/cheat-sheet",
     "/contrast-checker",
+    "/sebi-accessibility",
     "/wcag",
     "/keyboard-reference",
     "/screen-reader-guide",

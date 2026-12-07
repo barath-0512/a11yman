@@ -1,0 +1,385 @@
+import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
+import {
+  Landmark,
+  Scale,
+  ShieldCheck,
+  ScanText,
+  ClipboardCheck,
+  Code2,
+  Accessibility,
+  Smartphone,
+  FileText,
+  CircleCheck,
+  ArrowRight,
+  Mail,
+  BadgeCheck,
+  Users,
+} from "lucide-react";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import { Card, CardContent } from "@/components/ui/card";
+
+export const metadata = pageMetadata({
+  title: "SEBI Accessibility Compliance Audit - WCAG for Regulated Entities",
+  description:
+    "SEBI requires regulated entities to make investor-facing digital platforms accessible and audited by IAAP-certified professionals. a11yman provides WCAG audits, remediation guidance, and conformance verification for brokers, AMCs, RTAs, exchanges, and depositories.",
+  path: "/sebi-accessibility",
+});
+
+const ENTITIES = [
+  { icon: Landmark, label: "Stock brokers & trading apps" },
+  { icon: ShieldCheck, label: "Mutual funds / AMCs" },
+  { icon: FileText, label: "Registrars & transfer agents (RTAs)" },
+  { icon: Users, label: "Stock exchanges" },
+  { icon: Landmark, label: "Depositories & DPs" },
+  { icon: Smartphone, label: "Any investor-facing web or mobile platform" },
+];
+
+const REQUIREMENTS = [
+  "Conform your websites and mobile apps to the Web Content Accessibility Guidelines (WCAG) — the internationally recognised standard, commonly WCAG 2.1 Level AA.",
+  "Cover the full investor journey: onboarding and KYC, trading and transactions, statements and disclosures, and grievance redressal.",
+  "Have accessibility independently audited by an IAAP-certified accessibility professional.",
+  "Keep it accessible over time — re-audit after significant releases, not just once.",
+];
+
+const SERVICES = [
+  {
+    icon: ScanText,
+    title: "Full WCAG conformance audit",
+    body: "Automated scanning plus rigorous manual testing with real assistive technology — JAWS, NVDA, VoiceOver, and TalkBack — and keyboard-only operation across your investor journey.",
+  },
+  {
+    icon: ClipboardCheck,
+    title: "Findings mapped to WCAG",
+    body: "Every issue tied to the specific success criterion it fails, with severity, affected journeys, and the user impact spelled out — the evidence an audit needs.",
+  },
+  {
+    icon: Code2,
+    title: "Developer-ready remediation",
+    body: "Not just a list of problems. Code-level guidance your engineers can act on — correct ARIA, keyboard models, focus management, and semantic fixes.",
+  },
+  {
+    icon: Smartphone,
+    title: "Web, mobile & documents",
+    body: "Trading websites, iOS and Android apps, and investor PDFs (statements, KYC forms, disclosures) — the formats a regulated platform actually ships.",
+  },
+  {
+    icon: BadgeCheck,
+    title: "Audited by an IAAP-certified specialist",
+    body: "Conducted by an IAAP Web Accessibility Specialist (WAS), JAWS & NVDA certified, with 8+ years auditing and remediating digital products end to end.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Conformance verification",
+    body: "After your team remediates, a focused re-test confirms the fixes hold, so you can evidence conformance with confidence.",
+  },
+];
+
+const PROCESS = [
+  {
+    step: "1",
+    title: "Scope",
+    body: "A short call to map your investor-facing surfaces, priority journeys, platforms, and the standard and timeline that apply to your entity.",
+  },
+  {
+    step: "2",
+    title: "Audit",
+    body: "Automated + manual testing with assistive tech and keyboard-only operation, across representative pages and flows on web and mobile.",
+  },
+  {
+    step: "3",
+    title: "Report",
+    body: "A clear, prioritised report: each issue mapped to its WCAG success criterion, with severity, impact, and exact remediation guidance.",
+  },
+  {
+    step: "4",
+    title: "Remediate",
+    body: "Support your engineers through the fixes, with code-level answers and pairing where it helps, so issues are resolved, not just logged.",
+  },
+  {
+    step: "5",
+    title: "Verify",
+    body: "A re-test of the remediated items confirms conformance, giving you defensible evidence for your records and regulators.",
+  },
+];
+
+export default function SebiAccessibilityPage() {
+  return (
+    <div className="flex min-h-dvh flex-col">
+      <SiteHeader />
+
+      <main id="main" tabIndex={-1} className="container flex-1 pb-16 pt-10">
+        <div className="mx-auto max-w-4xl space-y-16">
+          {/* Hero */}
+          <section aria-labelledby="sebi-hero" className="space-y-5">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-secondary/60 px-3 py-1 text-xs font-medium text-muted-foreground">
+              <Scale className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+              SEBI accessibility compliance
+            </span>
+            <h1 className="text-balance text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+              Make your investor platform accessible, and prove it.
+            </h1>
+            <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              SEBI now requires regulated entities to make their investor-facing
+              websites and apps accessible to persons with disabilities, and to
+              have that accessibility audited by an IAAP-certified professional.{" "}
+              <span className="font-medium text-foreground">
+                a<span className="text-accent">11</span>yman
+              </span>{" "}
+              runs the audit, maps every finding to WCAG, and guides your team to
+              a platform that genuinely works for everyone.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-1">
+              <a
+                href="mailto:hello@a11yman.com?subject=SEBI%20accessibility%20audit"
+                className="inline-flex h-11 items-center gap-2 rounded-full bg-accent px-5 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                Book a scoping call
+              </a>
+              <a
+                href="#how-we-help"
+                className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-card px-5 text-sm font-medium transition-colors hover:border-accent"
+              >
+                How we help
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </a>
+            </div>
+          </section>
+
+          {/* Who must comply */}
+          <section aria-labelledby="who" className="space-y-5">
+            <h2
+              id="who"
+              className="text-2xl font-semibold tracking-tight sm:text-3xl"
+            >
+              Who this applies to
+            </h2>
+            <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">
+              The requirement reaches across SEBI-regulated intermediaries whose
+              platforms are used by investors:
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {ENTITIES.map((e) => (
+                <div
+                  key={e.label}
+                  className="flex items-start gap-3 rounded-xl border border-border bg-secondary/30 p-4"
+                >
+                  <e.icon
+                    className="mt-0.5 h-5 w-5 shrink-0 text-accent"
+                    aria-hidden="true"
+                  />
+                  <span className="text-sm text-foreground">{e.label}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* What SEBI requires */}
+          <section aria-labelledby="requires" className="space-y-5">
+            <h2
+              id="requires"
+              className="text-2xl font-semibold tracking-tight sm:text-3xl"
+            >
+              What SEBI requires
+            </h2>
+            <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">
+              In practice, making an investor platform compliant means four
+              things:
+            </p>
+            <ul className="space-y-3">
+              {REQUIREMENTS.map((r) => (
+                <li key={r} className="flex items-start gap-3">
+                  <CircleCheck
+                    className="mt-0.5 h-5 w-5 shrink-0 text-accent"
+                    aria-hidden="true"
+                  />
+                  <span className="text-base leading-relaxed text-muted-foreground">
+                    {r}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="flex items-start gap-3 rounded-2xl border border-border bg-secondary/40 p-5">
+              <Scale
+                className="mt-0.5 h-5 w-5 shrink-0 text-accent"
+                aria-hidden="true"
+              />
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                Accessibility of digital services is also a statutory duty under
+                the Rights of Persons with Disabilities Act, 2016. Refer to the
+                applicable SEBI circular for the authoritative scope, the exact
+                WCAG version, and the timelines that apply to your entity, this
+                page is a practical summary, not legal advice.
+              </p>
+            </div>
+          </section>
+
+          {/* How a11yman helps */}
+          <section
+            id="how-we-help"
+            aria-labelledby="help"
+            className="scroll-mt-24 space-y-6"
+          >
+            <div className="space-y-2">
+              <h2
+                id="help"
+                className="text-2xl font-semibold tracking-tight sm:text-3xl"
+              >
+                How a<span className="text-accent">11</span>yman helps you comply
+              </h2>
+              <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">
+                A complete audit-to-conformance engagement, run by a certified
+                specialist who gets into the code, not a checklist handed over at
+                the door.
+              </p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {SERVICES.map((s) => (
+                <Card key={s.title}>
+                  <CardContent className="flex gap-4 p-5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary">
+                      <s.icon
+                        className="h-5 w-5 text-accent"
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <h3 className="font-medium text-foreground">{s.title}</h3>
+                      <p className="text-sm leading-relaxed text-muted-foreground">
+                        {s.body}
+                      </p>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </section>
+
+          {/* Process */}
+          <section aria-labelledby="process" className="space-y-6">
+            <h2
+              id="process"
+              className="text-2xl font-semibold tracking-tight sm:text-3xl"
+            >
+              The engagement, step by step
+            </h2>
+            <ol className="space-y-4">
+              {PROCESS.map((p) => (
+                <li
+                  key={p.step}
+                  className="flex gap-4 rounded-2xl border border-border bg-card p-5"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent/15 text-sm font-semibold text-accent-text"
+                  >
+                    {p.step}
+                  </span>
+                  <div className="space-y-1">
+                    <h3 className="font-medium text-foreground">{p.title}</h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {p.body}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          {/* Why a11yman */}
+          <section
+            aria-labelledby="why-us"
+            className="space-y-5 rounded-3xl border border-border bg-secondary/30 p-8 sm:p-10"
+          >
+            <div className="flex items-center gap-3">
+              <Accessibility
+                className="h-6 w-6 shrink-0 text-accent"
+                aria-hidden="true"
+              />
+              <h2
+                id="why-us"
+                className="text-2xl font-semibold tracking-tight sm:text-3xl"
+              >
+                Why work with a<span className="text-accent">11</span>yman
+              </h2>
+            </div>
+            <p className="max-w-2xl text-base leading-relaxed text-muted-foreground">
+              This whole site is the methodology, made public. The{" "}
+              <Link
+                href="/components"
+                className="text-accent-text underline decoration-dotted underline-offset-2 hover:decoration-solid"
+              >
+                component reference
+              </Link>
+              ,{" "}
+              <Link
+                href="/aria"
+                className="text-accent-text underline decoration-dotted underline-offset-2 hover:decoration-solid"
+              >
+                ARIA guidance
+              </Link>
+              , and{" "}
+              <Link
+                href="/how-to-test"
+                className="text-accent-text underline decoration-dotted underline-offset-2 hover:decoration-solid"
+              >
+                testing guides
+              </Link>{" "}
+              you see here are the same rigour we bring to your audit — ARIA,
+              keyboard models, screen-reader behaviour, and WCAG mapping, applied
+              to your real platform.
+            </p>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {[
+                "IAAP Web Accessibility Specialist (WAS)",
+                "JAWS & NVDA certified",
+                "8+ years auditing and remediating web, mobile & documents",
+                "Developer-minded: fixes you can ship, not just findings",
+              ].map((point) => (
+                <li key={point} className="flex items-start gap-2.5">
+                  <CircleCheck
+                    className="mt-0.5 h-5 w-5 shrink-0 text-accent"
+                    aria-hidden="true"
+                  />
+                  <span className="text-sm text-muted-foreground">{point}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {/* Contact CTA */}
+          <section
+            aria-labelledby="sebi-contact"
+            className="overflow-hidden rounded-3xl border border-border bg-gradient-to-br from-accent/[0.12] via-accent/[0.05] to-transparent p-8 shadow-soft sm:p-10"
+          >
+            <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+              <div className="max-w-xl space-y-2">
+                <h2
+                  id="sebi-contact"
+                  className="text-2xl font-semibold tracking-tight sm:text-3xl"
+                >
+                  Get your platform audit-ready
+                </h2>
+                <p className="text-base leading-relaxed text-muted-foreground">
+                  Tell me about your platform and timeline, and I&apos;ll scope
+                  an audit that gets you to demonstrable conformance.
+                </p>
+              </div>
+              <a
+                href="mailto:hello@a11yman.com?subject=SEBI%20accessibility%20audit"
+                className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-accent px-5 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent/90"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                hello@a11yman.com
+              </a>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <SiteFooter />
+    </div>
+  );
+}
